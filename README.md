@@ -1,4 +1,31 @@
-# Countersign
+# Confidential Institutional Intelligence
+
+Countersign helps fund operators assess redemption liquidity while keeping portfolio amounts encrypted during calculation. The Solana Devnet demo uses Arcium to apply a 20% SOL price stress. The resulting COVERED and REVIEW decisions are tied to verifiable execution records.
+
+[Working demo](https://countersign.ink/confidential.html#demo) · [Walkthrough video](https://countersign.ink/media/confidential-devnet.mp4) · [Reproduction guide](examples/confidential-liquidity.md)
+
+| Recorded result | Signed report | Finalized callback |
+|---|---|---|
+| COVERED | [Signed JSON](examples/confidential-0d3082ff70bb98b8d897d765b3323f4b.json) | [Solana Explorer](https://explorer.solana.com/tx/4TFGrcUR2jgjSxmh6Jteg8kjkgd8aaJXNeM1vivHu1KVhMCs5MmRSi42kjEXL3FPt3VdmMPRpm3XhoEzVg67eb1w?cluster=devnet) |
+| REVIEW, 67.26 USDC shortfall | [Signed JSON](examples/confidential-d94527345a929bc987e6a96bf419bb80.json) | [Solana Explorer](https://explorer.solana.com/tx/4LP2bSbLh1ik1Q2DozkqnU4dF8ueZYLbCjPqizYYb68ejsoXsBNSFxo4cPGtm8V5BqKoXuzW8xzPbJiJLdu8KMEE?cluster=devnet) |
+
+Both runs reused the same two SOL/USD quotes, purchased from independent sources for 0.02 test USDC total. [Signed market data](examples/confidential-market-2026-11-25-69dc7da8.json).
+
+## Run this use case locally
+
+Use Node.js 24. From the repository root, run:
+
+```bash
+npm ci
+npm run build:confidential
+npm run serve
+```
+
+Open the [local confidential workspace](http://127.0.0.1:4402/confidential.html#demo). Follow the reproduction guide to run a fresh encrypted computation with a Devnet wallet and a current market snapshot.
+
+## Shared Countersign code and setup
+
+This use case shares the engine, tests and evidence format with [Countersign](https://github.com/ANThonyRix/Countersign/tree/d0c9c2b13a1898d1a7c353496b8ae0c4f792e5dd). This repository includes the source, fixtures, demo media and verification tools. The common setup guide follows.
 
 Counterparty due diligence bought per answer from Telegraph miners and signed.
 
